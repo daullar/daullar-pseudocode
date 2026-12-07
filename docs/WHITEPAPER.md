@@ -57,7 +57,7 @@ At closure, remove the retired entitlement and book any new excess together. Pre
 
 ## Reproducible results
 
-The listed-fund demonstration uses synthetic evidence and prices. A quoted redemption owes 12.04 gold shares, 43.50 silver shares, and 12.25 mining shares, priced at $250, $35, and $40 respectively. An ordinary completion delivers 12, 43, and 12 whole shares, plus $37.50 in cash. The three fractions stay in custody as separately tracked excess.
+The listed-fund demonstration uses synthetic evidence and prices. A quoted redemption owes 12.04 gold shares, 43.50 silver shares, and 12.25 mining shares, priced at $250, $35, and $40 respectively. An ordinary completion delivers 12, 43, and 12 whole shares, plus $37.50 in cash. The three fractions stay in custody as separately tracked excess. The simulation starts with 100 such claims, so the companion specification's 1,225 mining shares held and 1,212.75 owed after the make-good are totals for the entire reserve.
 
 Each of the following scenarios starts after the gold and silver deliveries are verified. The mining shares and the original cash remain outstanding.
 
