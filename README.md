@@ -1,40 +1,50 @@
 # Daullar
 
-Daullar proposes a redeemable basket initially weighted **60% gold, 30% silver,
-and 10% mining equities**. One DAU starts at a reference value of $1 and then
-moves with its constituent quantities. This repository contains a research
-reference implementation and reproducible stress experiments.
+Daullar proposes a redeemable claim on fixed quantities of listed funds,
+initially weighted **60% gold, 30% silver, and 10% mining equities**. The v0.3
+pilot design uses conventional securities custody and a registry of claims.
+An eligible holder would receive whole shares in a brokerage account and
+cash for fractional remainders.
 
-- [Research white paper v0.2](docs/WHITEPAPER.md)
-- [Reference protocol and settlement acceptance criteria](docs/PROTOCOL.md)
+- [Research white paper v0.3](docs/WHITEPAPER.md)
+- [Listed-fund settlement specification and acceptance cases](docs/LISTED_FUND_SETTLEMENT.md)
 - [Project website](https://www.daullar.com/)
 
-## Run locally
+## Run the listed-fund reference
 
 Use Python 3.10 or later. Runtime dependencies are from the standard library.
+The settlement calendar uses the system's IANA time-zone data.
 
 ```sh
-python -m daullar
-python -m daullar credit
-python -m daullar grid
-python -m daullar rebalance
-python -m daullar replay --prices examples/synthetic-prices.csv
+python -m daullar settlement
 python -m unittest discover -s tests -v
 ```
 
-The examples separate the fully reserved DAU ledger from the borrowing lab.
-Output is JSON, with exact quantities represented as strings such as "6/5".
-The replay input must be a synchronized CSV with the header
-`date,gold,silver,miners`, ISO dates sorted in increasing order, and strictly
-positive prices. The included data are invented. For other data, record
-instrument IDs, quote currency and time convention, data rights, adjustments,
-and missing observations.
+The settlement demo uses four synthetic variants of the same redemption.
+It shows ordinary completion, verified unwind, holder-approved cash
+make-good and a missing custody share that triggers a pause. The model keeps
+the original cash remainder separate from operator-funded substitution, and
+records the whole shares and rounding fractions retained after a redemption.
+It includes deadline notices and referral records. It does not send them.
 
-The reserve ledger runs in memory. It is a model of the custody handoff and
-DAU accounting, without live assets, signatures, custody integrations, or a
-network. The credit lab and quarterly replay are research tools. Run the
-tests and use the assumptions in the paper when interpreting the results.
+This is an in-memory research model that assumes an authenticated custody
+adapter. It has no live issuance, brokerage integration, custody attestation
+or payment execution. Candidate funds and custodians still require approval.
 
-The earlier `daullar_pseudocode.py` is historical and is not used by these
-commands. The updated research implementation is in `daullar/`. License
-terms in `LICENSE` apply to the new reference implementation and tests.
+## Earlier experiments and reproducibility
+
+```sh
+python -m daullar all
+python -m daullar token-settlement
+python -m daullar credit
+python -m daullar rebalance
+python -m daullar replay --prices examples/synthetic-prices.csv
+```
+
+[Earlier tokenized-asset feasibility research](docs/FEASIBILITY.md) and the
+[earlier reserve experiments](docs/PROTOCOL.md) remain available for
+comparison. The replay input is synchronized CSV with the header
+`date,gold,silver,miners`, strictly increasing ISO dates, and positive prices.
+The supplied prices and custody confirmations are synthetic. JSON output
+represents exact quantities as strings such as "6/5".
+The historical `daullar_pseudocode.py` remains in the repository as an archive.

@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 
 from .basket import ASSETS, DEMO_BASKET, DEMO_PRICES
+from .brokerage_demo import cases as listed_fund_cases
+from .feasibility import settlement_demo
 from .replay import replay
 from .reserve import Reserve
 from .risk import assess_credit, rebalance_plan
@@ -87,6 +89,8 @@ def rebalance_demo():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = {"reserve": reserve_demo, "credit": credit_demo, "grid": grid_demo, "rebalance": rebalance_demo}
+    modes["settlement"] = listed_fund_cases
+    modes["token-settlement"] = settlement_demo
     parser.add_argument("command", nargs="?", default="all", choices=("all", "replay", *modes))
     parser.add_argument("--prices", type=Path, help="CSV for replay, with date,gold,silver,miners columns")
     args = parser.parse_args()
