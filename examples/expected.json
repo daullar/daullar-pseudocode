@@ -232,5 +232,291 @@
       "fee_shortfall_usd": "9/10",
       "eligible_in_model": false
     }
+  },
+  "settlement": {
+    "completion": {
+      "before_resolution": {
+        "shares": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        },
+        "buffer_cash": "0",
+        "paused": false
+      },
+      "settlement_state": "completed",
+      "outstanding_dau": "994455/2",
+      "expected_inventory": {
+        "gold": "1192",
+        "silver": "4307",
+        "miners": "1213"
+      },
+      "observed_inventory": {
+        "gold": 1192,
+        "silver": 4307,
+        "miners": 1213
+      },
+      "excess": {
+        "rounding": {
+          "gold": "1/25",
+          "silver": "1/2",
+          "miners": "1/4"
+        },
+        "substitution": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        }
+      },
+      "buffer_cash": "125/2",
+      "after_resolution": {
+        "shares": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        },
+        "buffer_cash": "0",
+        "paused": false
+      }
+    },
+    "verified_unwind": {
+      "before_resolution": {
+        "shares": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        },
+        "buffer_cash": "0",
+        "paused": false
+      },
+      "settlement_state": "unwound",
+      "outstanding_dau": "502250",
+      "expected_inventory": {
+        "gold": "1204",
+        "silver": "4350",
+        "miners": "1225"
+      },
+      "observed_inventory": {
+        "gold": 1204,
+        "silver": 4350,
+        "miners": 1225
+      },
+      "excess": {
+        "rounding": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        },
+        "substitution": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        }
+      },
+      "buffer_cash": "100",
+      "after_resolution": {
+        "shares": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        },
+        "buffer_cash": "0",
+        "paused": false
+      }
+    },
+    "holder_make_good": {
+      "before_resolution": {
+        "shares": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        },
+        "buffer_cash": "0",
+        "paused": false
+      },
+      "settlement_state": "made_good",
+      "outstanding_dau": "994455/2",
+      "expected_inventory": {
+        "gold": "1192",
+        "silver": "4307",
+        "miners": "1225"
+      },
+      "observed_inventory": {
+        "gold": 1192,
+        "silver": 4307,
+        "miners": 1225
+      },
+      "excess": {
+        "rounding": {
+          "gold": "1/25",
+          "silver": "1/2",
+          "miners": "1/4"
+        },
+        "substitution": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "12"
+        }
+      },
+      "buffer_cash": "125/2",
+      "after_resolution": {
+        "shares": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        },
+        "buffer_cash": "0",
+        "paused": false
+      }
+    },
+    "unexplained_shortfall": {
+      "before_resolution": {
+        "shares": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        },
+        "buffer_cash": "0",
+        "paused": false
+      },
+      "settlement_state": "open",
+      "outstanding_dau": "502250",
+      "expected_inventory": {
+        "gold": "1192",
+        "silver": "4307",
+        "miners": "1225"
+      },
+      "observed_inventory": {
+        "gold": 1192,
+        "silver": 4307,
+        "miners": 1224
+      },
+      "excess": {
+        "rounding": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        },
+        "substitution": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        }
+      },
+      "buffer_cash": "100",
+      "after_resolution": {
+        "shares": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "-1"
+        },
+        "buffer_cash": "0",
+        "paused": true
+      }
+    }
+  },
+  "token-settlement": {
+    "dau_lot_atoms": 33000,
+    "constituent_atoms_per_lot": {
+      "gold": 9,
+      "silver": 396,
+      "miners": 22
+    },
+    "scenarios": {
+      "creation_waits_for_finality": {
+        "supply_dau": "0",
+        "accounted_inventory": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        },
+        "unavailable": [],
+        "orders": {
+          "creation": "submitted"
+        },
+        "incident": null
+      },
+      "confirmed_creation_and_transfer": {
+        "supply_dau": "99/250000000000000",
+        "accounted_inventory": {
+          "gold": "27/250000000000000000",
+          "silver": "297/62500000000000000",
+          "miners": "33/125000000000000000"
+        },
+        "unavailable": [],
+        "orders": {
+          "creation": "settled"
+        },
+        "incident": null
+      },
+      "mining_leg_unavailable": {
+        "reason": "A basket leg is unavailable or settlement is suspended",
+        "supply_dau": "99/250000000000000",
+        "accounted_inventory": {
+          "gold": "27/250000000000000000",
+          "silver": "297/62500000000000000",
+          "miners": "33/125000000000000000"
+        },
+        "unavailable": [
+          "miners"
+        ],
+        "orders": {
+          "creation": "settled",
+          "outage": "pending"
+        },
+        "incident": null,
+        "holder_b_spendable_atoms": 132000
+      },
+      "confirmed_redemption": {
+        "supply_dau": "297/1000000000000000",
+        "accounted_inventory": {
+          "gold": "81/1000000000000000000",
+          "silver": "891/250000000000000000",
+          "miners": "99/500000000000000000"
+        },
+        "unavailable": [],
+        "orders": {
+          "creation": "settled",
+          "outage": "cancelled",
+          "redemption": "settled"
+        },
+        "incident": null,
+        "inventory_differences": {
+          "gold": "0",
+          "silver": "0",
+          "miners": "0"
+        }
+      },
+      "partial_receipt_incident": {
+        "supply_dau": "297/1000000000000000",
+        "accounted_inventory": {
+          "gold": "81/1000000000000000000",
+          "silver": "891/250000000000000000",
+          "miners": "99/500000000000000000"
+        },
+        "unavailable": [],
+        "orders": {
+          "creation": "settled",
+          "outage": "cancelled",
+          "redemption": "settled",
+          "contradiction": "quarantined"
+        },
+        "incident": {
+          "order_id": "contradiction",
+          "reported_delivered_atoms": {
+            "gold": 18,
+            "silver": 792,
+            "miners": 0
+          },
+          "resolution": "Independent inventory reconciliation required"
+        },
+        "holder_b_unlocked_atoms": 33000,
+        "inventory_differences": {
+          "gold": "-9/500000000000000000",
+          "silver": "-99/125000000000000000",
+          "miners": "0"
+        }
+      }
+    }
   }
 }

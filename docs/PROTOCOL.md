@@ -1,6 +1,10 @@
-# Reference protocol
+# Earlier reserve experiments
 
-This specification describes the in-memory v0.2 model. The white paper
+The [listed-fund settlement specification](LISTED_FUND_SETTLEMENT.md) describes
+the primary v0.3 pilot model. This document describes the earlier token-based
+and credit references retained for comparison.
+
+This specification describes the in-memory reserve model. The white paper
 proposes a later implementation using independently verified custody events
 and a single settlement rail.
 
@@ -66,3 +70,14 @@ The project should publish hashes, eligible quantities, issued supply,
 reconciled inventory and disclosure state without exposing holder identities
 or order details. A production implementation needs independent engineering
 and legal review before it can handle real value.
+
+## Token-rail settlement dry run
+
+The [feasibility record](FEASIBILITY.md) specifies the candidate instruments,
+integer lot derivation, final-receipt tests and incident handling for the
+simulated rail. The lab reuses the reserve ledger and introduces pending,
+submitted, settled, cancelled, reverted and quarantined orders. A pending
+redemption reserves the DAU against double use. Client cancellation is limited
+to orders that have never been submitted. Final, verified zero delivery can
+release a submitted order. An incomplete or contradictory receipt quarantines
+the order, retains its claim and requires independent inventory reconciliation.
