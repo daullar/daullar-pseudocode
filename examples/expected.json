@@ -1,0 +1,236 @@
+{
+  "reserve": {
+    "supply_dau": "85",
+    "alice_dau": "75",
+    "bill_dau": "10",
+    "delivered_basket": {
+      "gold": "9/2200",
+      "silver": "9/50",
+      "miners": "1/100"
+    },
+    "remaining_inventory": {
+      "gold": "51/2200",
+      "silver": "51/50",
+      "miners": "17/300"
+    }
+  },
+  "credit": {
+    "complete_basket": {
+      "status": "healthy",
+      "reference_usd": "7/10",
+      "collateral_ratio": "2",
+      "mint_limit_dau": "1000",
+      "sold": {
+        "gold": "0",
+        "silver": "0",
+        "miners": "0"
+      },
+      "unsold": {
+        "gold": "6/11",
+        "silver": "24",
+        "miners": "4/3"
+      },
+      "returned": {
+        "gold": "0",
+        "silver": "0",
+        "miners": "0"
+      },
+      "buyer_burn_dau": "0",
+      "buffer_burn_dau": "0",
+      "buffer_remaining_dau": "0",
+      "active_debt_dau": "1000",
+      "bad_debt_dau": "0"
+    },
+    "gold_only": {
+      "status": "closed",
+      "reference_usd": "7/10",
+      "collateral_ratio": "10/7",
+      "mint_limit_dau": "5000/7",
+      "sold": {
+        "gold": "140/209",
+        "silver": "0",
+        "miners": "0"
+      },
+      "unsold": {
+        "gold": "0",
+        "silver": "0",
+        "miners": "0"
+      },
+      "returned": {
+        "gold": "50/209",
+        "silver": "0",
+        "miners": "0"
+      },
+      "buyer_burn_dau": "1000",
+      "buffer_burn_dau": "0",
+      "buffer_remaining_dau": "0",
+      "active_debt_dau": "0",
+      "bad_debt_dau": "0"
+    },
+    "silver_only": {
+      "status": "healthy",
+      "reference_usd": "7/10",
+      "collateral_ratio": "20/7",
+      "mint_limit_dau": "10000/7",
+      "sold": {
+        "gold": "0",
+        "silver": "0",
+        "miners": "0"
+      },
+      "unsold": {
+        "gold": "0",
+        "silver": "80",
+        "miners": "0"
+      },
+      "returned": {
+        "gold": "0",
+        "silver": "0",
+        "miners": "0"
+      },
+      "buyer_burn_dau": "0",
+      "buffer_burn_dau": "0",
+      "buffer_remaining_dau": "0",
+      "active_debt_dau": "1000",
+      "bad_debt_dau": "0"
+    },
+    "miners_only": {
+      "status": "healthy",
+      "reference_usd": "7/10",
+      "collateral_ratio": "20/7",
+      "mint_limit_dau": "10000/7",
+      "sold": {
+        "gold": "0",
+        "silver": "0",
+        "miners": "0"
+      },
+      "unsold": {
+        "gold": "0",
+        "silver": "0",
+        "miners": "40/3"
+      },
+      "returned": {
+        "gold": "0",
+        "silver": "0",
+        "miners": "0"
+      },
+      "buyer_burn_dau": "0",
+      "buffer_burn_dau": "0",
+      "buffer_remaining_dau": "0",
+      "active_debt_dau": "1000",
+      "bad_debt_dau": "0"
+    },
+    "gold_only_haircut_and_buffer": {
+      "status": "bad_debt",
+      "reference_usd": "7/10",
+      "collateral_ratio": "27/35",
+      "mint_limit_dau": "2700/7",
+      "sold": {
+        "gold": "10/11",
+        "silver": "0",
+        "miners": "0"
+      },
+      "unsold": {
+        "gold": "0",
+        "silver": "0",
+        "miners": "0"
+      },
+      "returned": {
+        "gold": "0",
+        "silver": "0",
+        "miners": "0"
+      },
+      "buyer_burn_dau": "5700/7",
+      "buffer_burn_dau": "100",
+      "buffer_remaining_dau": "0",
+      "active_debt_dau": "0",
+      "bad_debt_dau": "600/7"
+    }
+  },
+  "grid": {
+    "complete_basket": {
+      "cases": 81,
+      "liquidations": 27,
+      "bad_debt_cases": 0,
+      "worst_bad_debt_dau": "0"
+    },
+    "gold": {
+      "cases": 81,
+      "liquidations": 39,
+      "bad_debt_cases": 12,
+      "worst_bad_debt_dau": "1100/3"
+    },
+    "silver": {
+      "cases": 81,
+      "liquidations": 36,
+      "bad_debt_cases": 19,
+      "worst_bad_debt_dau": "525"
+    },
+    "miners": {
+      "cases": 81,
+      "liquidations": 38,
+      "bad_debt_cases": 23,
+      "worst_bad_debt_dau": "4150/7"
+    }
+  },
+  "rebalance": {
+    "adequate_depth_and_funding": {
+      "reference_before_usd": "6/5",
+      "reference_after_usd": "6/5",
+      "trade_quantities": {
+        "gold": "-3/55",
+        "silver": "6",
+        "miners": "2/3"
+      },
+      "candidate_units": {
+        "gold": "3/13750",
+        "silver": "9/500",
+        "miners": "1/750"
+      },
+      "two_way_turnover_usd": "360",
+      "fee_usd": "9/10",
+      "insufficient_depth": [],
+      "fee_shortfall_usd": "0",
+      "eligible_in_model": true
+    },
+    "miner_market_unavailable": {
+      "reference_before_usd": "6/5",
+      "reference_after_usd": "6/5",
+      "trade_quantities": {
+        "gold": "-3/55",
+        "silver": "6",
+        "miners": "2/3"
+      },
+      "candidate_units": {
+        "gold": "3/13750",
+        "silver": "9/500",
+        "miners": "1/750"
+      },
+      "two_way_turnover_usd": "360",
+      "fee_usd": "9/10",
+      "insufficient_depth": [
+        "miners"
+      ],
+      "fee_shortfall_usd": "0",
+      "eligible_in_model": false
+    },
+    "no_fee_funding": {
+      "reference_before_usd": "6/5",
+      "reference_after_usd": "6/5",
+      "trade_quantities": {
+        "gold": "-3/55",
+        "silver": "6",
+        "miners": "2/3"
+      },
+      "candidate_units": {
+        "gold": "3/13750",
+        "silver": "9/500",
+        "miners": "1/750"
+      },
+      "two_way_turnover_usd": "360",
+      "fee_usd": "9/10",
+      "insufficient_depth": [],
+      "fee_shortfall_usd": "9/10",
+      "eligible_in_model": false
+    }
+  }
+}
